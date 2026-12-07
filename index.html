@@ -329,5 +329,20 @@ var c=tr.parentNode;c.addEventListener('mouseenter',stop);c.addEventListener('mo
 mark();start();
 })();
 </script>
+
+<script>
+(function(){
+var DATA=[{"p":"noviembre 2026","v":"diciembre","d":["2026-12-17","2026-12-18","2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-28"]},{"p":"diciembre 2026","v":"enero","d":["2027-01-18","2027-01-19","2027-01-20","2027-01-21","2027-01-22","2027-01-25","2027-01-26"]},{"p":"enero 2027","v":"febrero","d":["2027-02-15","2027-02-16","2027-02-17","2027-02-18","2027-02-19","2027-02-22","2027-02-23"]},{"p":"febrero 2027","v":"marzo","d":["2027-03-15","2027-03-16","2027-03-17","2027-03-18","2027-03-19","2027-03-22","2027-03-23"]},{"p":"marzo 2027","v":"abril","d":["2027-04-15","2027-04-16","2027-04-19","2027-04-20","2027-04-21","2027-04-22","2027-04-23"]},{"p":"abril 2027","v":"mayo","d":["2027-05-17","2027-05-18","2027-05-19","2027-05-20","2027-05-21","2027-05-24","2027-05-25"]},{"p":"mayo 2027","v":"junio","d":["2027-06-16","2027-06-17","2027-06-18","2027-06-21","2027-06-22","2027-06-23","2027-06-24"]},{"p":"junio 2027","v":"julio","d":["2027-07-15","2027-07-16","2027-07-19","2027-07-20","2027-07-21","2027-07-22","2027-07-26"]},{"p":"julio 2027","v":"agosto","d":["2027-08-17","2027-08-18","2027-08-19","2027-08-20","2027-08-23","2027-08-24","2027-08-25"]},{"p":"agosto 2027","v":"septiembre","d":["2027-09-15","2027-09-16","2027-09-17","2027-09-20","2027-09-21","2027-09-22","2027-09-23"]},{"p":"septiembre 2027","v":"octubre","d":["2027-10-18","2027-10-19","2027-10-20","2027-10-21","2027-10-22","2027-10-25","2027-10-26"]},{"p":"octubre 2027","v":"noviembre","d":["2027-11-16","2027-11-17","2027-11-18","2027-11-19","2027-11-22","2027-11-23","2027-11-24"]},{"p":"noviembre 2027","v":"diciembre","d":["2027-12-17","2027-12-20","2027-12-21","2027-12-22","2027-12-23","2027-12-24","2027-12-27"]}];
+var LAB=["0","1","2 y 3","4 y 5","6 y 7","8 y 9","Buenos contribuyentes"],MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+var hoy=window.__hoy||new Date().toLocaleDateString('en-CA',{timeZone:'America/Lima'});
+var f=null;for(var i=0;i<DATA.length;i++){if(DATA[i].d[6]>=hoy){f=DATA[i];break}}
+var tb=document.querySelector('#vencimientos tbody'),cap=document.querySelector('#vencimientos caption'),nt=document.querySelector('#vencimientos .note');
+if(!tb)return;
+if(!f){tb.innerHTML='<tr><td colspan="2">Consúltanos por WhatsApp con tu RUC y te confirmamos tu fecha.</td></tr>';cap.textContent='Cronograma SUNAT';return}
+cap.textContent='Periodo '+f.p+' · vence en '+f.v;
+tb.innerHTML=f.d.map(function(d,k){var p=d.split('-'),pas=d<hoy;return '<tr'+(pas?' style="opacity:.45"':'')+'><td>'+LAB[k]+'</td><td class="d">'+parseInt(p[2],10)+' '+MS[parseInt(p[1],10)-1]+'</td></tr>'}).join('');
+if(nt)nt.textContent='Fechas del PDT 621 según el cronograma de obligaciones mensuales de SUNAT. Las vencidas se muestran atenuadas. Confirma tu caso con nosotros.';
+})();
+</script>
 </body>
 </html>
