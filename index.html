@@ -30,6 +30,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .draft{display:inline-block;font:500 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--gold);color:var(--gold);padding:5px 8px;margin-left:4px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.helpbar{position:fixed;left:0;right:0;bottom:0;z-index:19;background:rgba(10,21,32,.97);border-top:1px solid var(--gold);transform:translateY(110%);transition:transform .45s ease;padding:14px 96px 14px 20px}
+.helpbar.show{transform:none}
+.helpbar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:22px;justify-content:space-between}
+.helpbar .q{font:500 italic 26px/1.15 var(--serif);color:var(--gold-2);min-height:30px;transition:opacity .35s}
+.helpbar .sub{font:400 14px/1.4 var(--sans);color:var(--muted);margin-top:4px}
+.helpbar .btn{white-space:nowrap;padding:13px 20px;font-size:12px}
+.helpbar .x{position:absolute;top:6px;right:84px;background:none;border:0;color:var(--muted);font:400 22px/1 var(--sans);cursor:pointer;padding:4px 8px}
+@media (max-width:760px){.helpbar{padding:12px 78px 12px 16px}.helpbar .in{flex-direction:column;align-items:flex-start;gap:10px}.helpbar .q{font-size:21px}.helpbar .sub{font-size:13px}.helpbar .x{right:62px}.float-wa{bottom:calc(20px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
 
@@ -370,6 +380,28 @@ if(!f){tb.innerHTML='<tr><td colspan="2">Consúltanos por WhatsApp con tu RUC y 
 cap.textContent='Periodo '+f.p+' · vence en '+f.v;
 tb.innerHTML=f.d.map(function(d,k){var p=d.split('-'),pas=d<hoy;return '<tr'+(pas?' style="opacity:.45"':'')+'><td>'+LAB[k]+'</td><td class="d">'+parseInt(p[2],10)+' '+MS[parseInt(p[1],10)-1]+'</td></tr>'}).join('');
 if(nt)nt.textContent='Fechas del PDT 621 según el cronograma de obligaciones mensuales de SUNAT. Las vencidas se muestran atenuadas. Confirma tu caso con nosotros.';
+})();
+</script>
+<div class="helpbar" id="helpbar" role="complementary" aria-label="Primera consulta sin costo">
+  <button class="x" id="helpx" aria-label="Cerrar">&times;</button>
+  <div class="in">
+    <div>
+      <div class="q" id="helpq" aria-live="polite">&iquest;Te lleg&oacute; una notificaci&oacute;n de SUNAT?</div>
+      <div class="sub">Primera consulta sin costo: una llamada de 20 a 30 minutos y una revisi&oacute;n r&aacute;pida de tus &uacute;ltimas declaraciones.</div>
+    </div>
+    <a class="btn btn-gold" href="https://wa.me/51924273721?text=Hola%2C%20quisiera%20mi%20primera%20consulta%20sin%20costo" target="_blank" rel="noopener">Pedir mi consulta</a>
+  </div>
+</div>
+<script>
+(function(){
+var b=document.getElementById('helpbar'),q=document.getElementById('helpq'),x=document.getElementById('helpx');
+if(!b)return;
+var T=["\u00bfTe lleg\u00f3 una notificaci\u00f3n de SUNAT?","\u00bfSUNAT te est\u00e1 pidiendo algo y no sabes por d\u00f3nde empezar?","\u00bfDudas de c\u00f3mo est\u00e1 tu contabilidad?"],k=0,closed=false;
+try{closed=sessionStorage.getItem('helpx')==='1'}catch(e){}
+function chk(){if(closed){b.classList.remove('show');return}b.classList.toggle('show',window.scrollY>520)}
+window.addEventListener('scroll',chk,{passive:true});chk();
+x.onclick=function(){closed=true;try{sessionStorage.setItem('helpx','1')}catch(e){}chk()};
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){setInterval(function(){if(!b.classList.contains('show'))return;q.style.opacity=0;setTimeout(function(){k=(k+1)%T.length;q.textContent=T[k];q.style.opacity=1},350)},4500)}
 })();
 </script>
 </body>
